@@ -152,7 +152,9 @@ terminate: terminates the launch
       }
     }, { once: true });
 
-    iFrame.src = "./gba.html";;
+    iFrame.src = "./gba.html";
+    iFrame.requestFullscreen();
+    return `Powered By EmulatorJS`;
     } else if (args[0] == "help") {
       this.terminate();
       return `<pre> pokemon || emulator || emulatorButton: emulator that supports GBA
