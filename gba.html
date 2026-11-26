@@ -1,0 +1,48 @@
+
+<html>
+<head>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        #game {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div id="game"></div>
+
+    <script>
+        window.addEventListener("message", (e) => {
+            if (e.data?.type !== "LOAD_ROM") return;
+
+            const file = e.data.file;
+
+            if (!(file instanceof Blob)) {
+                console.error("Invalid ROM file");
+                return;
+            }
+
+            window.EJS_player = "#game";
+            window.EJS_core = "gba";
+            window.EJS_pathtodata =
+                "https://cdn.emulatorjs.org/stable/data/";
+
+            window.EJS_gameUrl = URL.createObjectURL(file);
+
+            const script = document.createElement("script");
+            script.src =
+                "https://cdn.emulatorjs.org/stable/data/loader.js";
+
+            document.body.appendChild(script);
+        });
+    </script>
+</body>
+</html>
