@@ -1,10 +1,19 @@
-const CACHE = "spareboard-emulator-v1";
+const CACHE = "spareboard-v3";
 
-// Keep this strictly to your local app files so install never fails
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./script.js",
+  "./style.css",
+  "./terminal.js",
+  "./gba.html",
+  "./loader.html",
+  "./offline.html",
+  "./CLI/gm-toolkit.html",
+  "./CLI/gm-toolkit.js",
+  "./CLI/mental.html",
+  "./CLI/mental.js",
+  "./CLI/terminal.js"
 ];
 
 self.addEventListener("install", event => {
@@ -28,7 +37,7 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const req = event.request;
 
-  // Ignore non-GET requests and range requests (partial audio/video streams)
+  // Ignore non-GET requests and partial range requests
   if (req.method !== "GET" || req.headers.has("range")) return;
   if (!req.url.startsWith("http")) return;
 
@@ -39,13 +48,16 @@ self.addEventListener("fetch", event => {
 
     try {
       const response = await fetch(req);
-      // Cache local files (ok) AND cross-origin CDN files from EmulatorJS (opaque)
+      // Caches both local files and cross-origin EmulatorJS CDN files
       if (response.ok || response.type === "opaque") {
         await cache.put(req, response.clone()).catch(console.warn);
       }
       return response;
     } catch (err) {
+      // Serve your custom offline.html (or index.html) if an uncached page is opened offline
       if (req.mode === "navigate") {
+        const offlinePage = await cache.match("./offline.html");
+        if (offlinePage) return offlinePage;
         const fallback = await cache.match("./index.html");
         if (fallback) return fallback;
       }
