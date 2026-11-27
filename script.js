@@ -173,3 +173,4 @@ url: goes to that url (not unblocked)</pre>`
     window.location.replace(args[0]);
   }
 };
+navigator.serviceWorker.register("./sw.js");
