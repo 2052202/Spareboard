@@ -1,5 +1,15 @@
 let escURL;
 let fileURL;
+
+function print(string, safe=false) {
+  if (safe) output.innerHTML += string;
+  else if (!safe) output.innerText += string; 
+  return true; 
+}
+function HTMLsanatize(string) {
+  return string.replaceAll("<","&lt").replaceAll(">","&gt");
+}
+
 if (localStorage.getItem("escURL") != null) {
   escURL = localStorage.getItem("escURL");
 } else if (localStorage.getItem("escURL") == null) {
@@ -92,7 +102,10 @@ terminate: terminates the launch
   },
   async freq(args) {
     let URL = args[0]; 
+    if (URL.canParse()) print ("Parsing URL");
+    else return "Failed to parse URL. Breaking";
     try {
+      print ("Fetching")
       let response = await fetch(args[0]);
       if (!response.ok) {
         return "Invalid URL or client-side issue. Could also be a network or locally blocked site.";
@@ -100,7 +113,7 @@ terminate: terminates the launch
       const data = await response.text();
       return data;
     } catch (error) {
-      console.error(error)
+      print(error)
     }
   }, 
   execute(args) {
@@ -164,6 +177,8 @@ url: goes to that url (not unblocked)</pre>`
       iFrame.src = "./CLI/mental.html"    
     } else if (args[0] == "ragdoll" || args[0] == "archers") {
       iFrame.src = "https://crazygames.com/embed/ragdoll-archers";
+    } else if (args[0] == "cas") {
+      iFrame.src = "./cas.html"
     }
     iFrame.requestFullscreen();
     return null;
@@ -171,6 +186,9 @@ url: goes to that url (not unblocked)</pre>`
   disguise(args) {
     window.open("./loader.html")
     window.location.replace(args[0]);
+  },
+  cas(args) {
+    
   }
 };
 navigator.serviceWorker.register("./sw.js");

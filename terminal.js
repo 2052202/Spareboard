@@ -26,6 +26,3 @@
     }
   });
 
-document.getElementById("fullScreen").addEventListener("click", (e) => {
-  document.getElementById("screenFrame").requestFullscreen();
-})
