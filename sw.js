@@ -1,4 +1,4 @@
-const CACHE = "spareboard-v3";
+const CACHE = "spareboard-v4";
 
 const PRECACHE_ASSETS = [
   "./",
@@ -6,14 +6,15 @@ const PRECACHE_ASSETS = [
   "./script.js",
   "./style.css",
   "./terminal.js",
+  "./cas.html",
+  "./CAS.js",
   "./gba.html",
   "./loader.html",
   "./offline.html",
   "./CLI/gm-toolkit.html",
   "./CLI/gm-toolkit.js",
   "./CLI/mental.html",
-  "./CLI/mental.js",
-  "./CLI/terminal.js"
+  "./CLI/mental.js"
 ];
 
 self.addEventListener("install", event => {
@@ -48,17 +49,16 @@ self.addEventListener("fetch", event => {
 
     try {
       const response = await fetch(req);
-      // Caches both local files and cross-origin EmulatorJS CDN files
+      // Caches both local files and cross-origin EmulatorJS / MathJS CDN files
       if (response.ok || response.type === "opaque") {
         await cache.put(req, response.clone()).catch(console.warn);
       }
       return response;
     } catch (err) {
-      // Serve your custom offline.html (or index.html) if an uncached page is opened offline
       if (req.mode === "navigate") {
-        const offlinePage = await cache.match("./offline.html");
+        const offlinePage = await cache.match("./offline.html", { ignoreSearch: true });
         if (offlinePage) return offlinePage;
-        const fallback = await cache.match("./index.html");
+        const fallback = await cache.match("./index.html", { ignoreSearch: true });
         if (fallback) return fallback;
       }
       throw err;

@@ -4,25 +4,88 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CLI</title>
+    <style>
+        body {
+            background-color: #111;
+            margin: 0;
+            font-family: monospace;
+        }
+        #console-window {
+            background: #111;
+            color: #0f0;
+            padding: 15px;
+            height: 90vh; /* Fixed duplicate height overriding 300px */
+            overflow-y: auto;
+            box-sizing: border-box;
+            cursor: text;
+        }
+        .input-line {
+            display: flex;
+            align-items: center;
+        }
+        #cmd-input {
+            background: transparent;
+            border: none;
+            color: #0f0;
+            font-family: inherit;
+            font-size: inherit;
+            outline: none;
+            flex: 1;
+        }
+        #backKey {
+            display: none; /* Toggle via JS with element.style.display = 'flex' */
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 8px;
+            background-color: #222;
+        }
+        .nav-btn {
+            background-color: gray;
+            color: black;
+            border: 1px solid #444;
+            padding: 4px 10px;
+            font-family: monospace;
+            font-size: 14px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        #screenFrame {
+            display: none;
+            background-color: white;
+            width: 100%;
+            height: calc(100vh - 40px);
+            border: none;
+        }
+    </style>
 </head>
-<body style="background-color: #111;">
-    <!-- HTML -->
-<div id="console-window" style="background: #111; color: #0f0; font-family: monospace; padding: 15px; height: 300px; overflow-y: auto; height: auto; width: auto;">
-  <div id="output"><div>Type 'help' to see available commands.</div></div>
-  <div style="display: flex;">
-    <span>&gt;&nbsp;</span>
-    <input id="cmd-input" type="text" style="background: transparent; border: none; color: #0f0; font-family: inherit; outline: none; flex: 1;" autofocus />
-  </div>
-</div>
-<input type="file" id="fileInput" hidden />
-<div  id="backKey" style="display: none; align-items: center; justify-content: center;">
-  <a href="./index.html">
-  <button style="background-color: gray; color:black;">homepage</button>
-  </a>
-  <button style="background-color: gray; color:black" id="fullScreen"> Fullscreen </button>
-</div>
-<iframe style="display: none; background-color: white;" id="screenFrame"  allowfullscreen></iframe>
+<body>
+    <div id="console-window" onclick="document.getElementById('cmd-input').focus()">
+        <div id="output">
+            <div>Type 'help' to see available commands.</div>
+        </div>
+        <div class="input-line">
+            <span>&gt;&nbsp;</span>
+            <input id="cmd-input" type="text" autocomplete="off" spellcheck="false" autofocus />
+        </div>
+    </div>
+
+    <input type="file" id="fileInput" hidden />
+
+    <div id="backKey">
+        <a href="./index.html" class="nav-btn">homepage</a>
+        <button type="button" class="nav-btn" id="fullScreen">Fullscreen</button>
+    </div>
+
+    <iframe id="screenFrame" title="Screen Frame" allowfullscreen></iframe>
+
     <script src="script.js"></script>
     <script src="terminal.js"></script>
+        <script>
+      document.getElementById("fullScreen").addEventListener("click", () => {
+        const frame = document.getElementById("screenFrame");
+        if (frame.requestFullscreen) frame.requestFullscreen();
+      });
+    </script>
 </body>
 </html>
