@@ -81,5 +81,11 @@
 
     <script src="script.js"></script>
     <script src="terminal.js"></script>
+        <script>
+      document.getElementById("fullScreen").addEventListener("click", () => {
+        const frame = document.getElementById("screenFrame");
+        if (frame.requestFullscreen) frame.requestFullscreen();
+      });
+    </script>
 </body>
 </html>
