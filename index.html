@@ -14,15 +14,10 @@
     <input id="cmd-input" type="text" style="background: transparent; border: none; color: #0f0; font-family: inherit; outline: none; flex: 1;" autofocus />
   </div>
 </div>
-<input type="file" id="fileInput" hidden />
-<div  id="backKey" style="display: none; align-items: center; justify-content: center;">
-  <a href="./index.html">
-  <button style="background-color: gray; color:black;">homepage</button>
-  </a>
-  <button style="background-color: gray; color:black" id="fullScreen"> Fullscreen </button>
-</div>
-<iframe style="display: none; background-color: white;" id="screenFrame"  allowfullscreen></iframe>
-    <script src="script.js"></script>
-    <script src="terminal.js"></script>
+    <script src="./js/dependencies/utils.js"></script>
+    <script src="./js/dependencies/terminal.js"></script>
+    <script src="./js/dependencies/commands/commandManager.js"></script>
+    <script src="./js/dependencies/commands/commandHandler.js"></script>
+    <script src="./js/script.js"></script>
 </body>
 </html>
